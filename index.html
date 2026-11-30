@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101828" />
+  <title>SMAN 4 Cibinong CareerBot — Asisten Karir Siswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Aurora latar (aktif di dark mode) -->
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- Loading saat halaman dibuka / di-refresh -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-box">
+      <div class="loader-mark">S</div>
+      <div class="loader-id">
+        <strong>SMAN 4 Cibinong</strong>
+        <span>CareerBot</span>
+      </div>
+      <div class="loader-track"><i></i></div>
+      <p>Menyiapkan asisten karir…</p>
+    </div>
+  </div>
+
+  <div class="app" id="app" aria-hidden="true">
+
+    <aside class="sidebar">
+      <button class="brand" id="homeBtn" type="button">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <span class="brand-name">SMAN 4 CIBINONG</span>
+          <span class="brand-sub">CAREERBOT</span>
+        </span>
+      </button>
+
+      <div class="nav-label">Navigasi</div>
+      <nav class="nav" id="tabs" aria-label="Navigasi utama">
+        <button type="button" data-tab="hero" class="active"><span class="num">01</span><span class="label">Beranda</span></button>
+        <button type="button" data-tab="chat"><span class="num">02</span><span class="label">Konsultasi AI</span></button>
+        <button type="button" data-tab="map"><span class="num">03</span><span class="label">Peta Profesi</span></button>
+        <button type="button" data-tab="quiz"><span class="num">04</span><span class="label">Kuis Minat</span></button>
+        <button type="button" data-tab="guide"><span class="num">05</span><span class="label">Panduan Jurusan</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="sidebar-rule"></span>
+        <p>Kab. Bogor</p>
+        <p>Asisten Karir Siswa</p>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <div class="crumb">
+          <span>Asisten Karir</span>
+          <b id="pageTitle">Beranda</b>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" id="copyBtn" type="button" title="Salin percakapan" aria-label="Salin percakapan">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" title="Ganti tema" aria-label="Ganti tema">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+          </button>
+          <button class="icon-btn" id="resetBtn" type="button" title="Reset chat" aria-label="Reset chat">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- BERANDA -->
+        <section class="page active" id="page-hero">
+          <div class="hero">
+            <span class="eyebrow">Kecerdasan Buatan Bimbingan Karir</span>
+            <h1>SMAN 4 Cibinong<br /><span>CareerBot</span></h1>
+            <p class="hero-desc">Membantu siswa SMA mengenal profesi masa depan berdasarkan minat, bakat, dan kemampuan. Dapatkan rekomendasi jurusan kuliah, prospek kerja di era AI, serta langkah nyata yang bisa kamu mulai hari ini.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-goto="chat">Mulai Konsultasi <span>→</span></button>
+              <button class="btn btn-ghost" type="button" data-goto="map">Buka Peta Profesi</button>
+              <button class="btn btn-ghost" type="button" data-goto="quiz">Ikuti Kuis Minat</button>
+            </div>
+            <div class="feature-grid">
+              <button type="button" data-goto="chat">Tanya jawab bebas dengan AI</button>
+              <button type="button" data-goto="quiz">Analisis minat &amp; pelajaran favorit</button>
+              <button type="button" data-goto="guide">Rekomendasi jurusan kuliah</button>
+              <button type="button" data-goto="map">Peta 5 bidang profesi masa depan</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KONSULTASI AI -->
+        <section class="page" id="page-chat">
+          <div class="tf-wrap">
+            <div class="tf-progress"><i id="tfBar"></i></div>
+            <div class="tf-meta">
+              <span id="tfStep">01 / 03</span>
+              <button id="tfBack" type="button" disabled>Kembali</button>
+            </div>
+            <div class="tf-stage" id="tfStage" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- PETA PROFESI -->
+        <section class="page" id="page-map">
+          <div class="section-head">
+            <span class="eyebrow">Peta Eksplorasi Bidang</span>
+            <h2>5 Bidang Profesi Masa Depan</h2>
+            <p>Jelajahi karir yang paling relevan dengan perkembangan kecerdasan buatan, keberlanjutan, dan ekonomi digital.</p>
+          </div>
+          <div class="card-grid" id="mapGrid"></div>
+        </section>
+
+        <!-- KUIS MINAT -->
+        <section class="page" id="page-quiz">
+          <div class="tf-wrap">
+            <div class="tf-progress"><i id="quizBar"></i></div>
+            <div class="tf-meta">
+              <span id="quizStep">01 / 05</span>
+              <button id="quizBack" type="button" disabled>Kembali</button>
+            </div>
+            <div class="tf-stage" id="quizStage" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- PANDUAN JURUSAN -->
+        <section class="page" id="page-guide">
+          <div class="section-head">
+            <span class="eyebrow">Panduan Resmi Siswa</span>
+            <h2>Navigasi Jurusan Kuliah &amp; Kurikulum Merdeka</h2>
+            <p>Tips praktis menyusun strategi masuk PTN, memilih mata pelajaran pilihan, serta membangun portofolio sejak bangku SMA.</p>
+          </div>
+
+          <div class="guide-tools">
+            <input id="guideSearch" type="search" placeholder="Cari panduan, jalur, atau ekstrakurikuler…" aria-label="Cari panduan" />
+            <span id="guideCount"></span>
+          </div>
+
+          <h3 class="subhead">Pahami 3 Jalur Seleksi Masuk PTN</h3>
+          <div class="card-grid three" id="jalurGrid"></div>
+
+          <h3 class="subhead">Pemilihan Mata Pelajaran Pilihan</h3>
+          <div class="card-grid two" id="rumpunGrid"></div>
+
+          <h3 class="subhead">Bangun Portofolio lewat Ekstrakurikuler</h3>
+          <div class="card-grid three" id="ekskulGrid"></div>
+
+          <div class="cta-box">
+            <div>
+              <h3>Masih bingung memilih jurusan kuliah?</h3>
+              <p>Tanyakan langsung ke CareerBot. Ceritakan minatmu, nanti saya bantu analisis jurusan dan prospek karirnya.</p>
+            </div>
+            <button class="btn btn-light" type="button" data-goto="chat">Tanya CareerBot <span>→</span></button>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="foot">
+        <span>© <span id="year"></span> SMAN 4 Cibinong</span>
+        <span>Cerdas, Berkarakter, Unggul</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
