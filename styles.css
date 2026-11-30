@@ -229,7 +229,7 @@ body[data-theme="dark"] .ambient i:nth-child(3) { animation: aurora-c 28s ease-i
 .icon-btn:hover { background: var(--bg); color: var(--ink); }
 
 .content { flex: 1; min-height: 0; overflow: hidden; }
-.page { display: none; height: 100%; overflow-y: auto; padding: 26px 30px; }
+.page { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 26px 30px; }
 .page.active { display: block; }
 #page-chat.active { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 
@@ -401,8 +401,8 @@ body[data-theme="dark"] .tf-wrap {
 .tf-meta { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 30px 0; font-size: 10px; font-weight: 600; letter-spacing: .12em; color: var(--faint); }
 .tf-meta button { border: 0; background: transparent; color: var(--muted); font: 500 11px/1 var(--body); cursor: pointer; padding: 4px 0; }
 .tf-meta button:disabled { opacity: .35; cursor: default; }
-.tf-stage { flex: 1; min-height: 0; overflow-y: auto; display: flex; align-items: center; align-items: safe center; justify-content: center; padding: 30px; }
-.tf-card { width: 100%; max-width: 720px; animation: tfIn .32s cubic-bezier(.2,.7,.2,1) both; }
+.tf-stage { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 30px; }
+.tf-card { width: 100%; max-width: 720px; margin: auto; animation: tfIn .32s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes tfIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .tf-q { margin: 0; font: 700 clamp(26px, 4vw, 40px)/1.18 var(--display); letter-spacing: -.035em; }
@@ -464,8 +464,11 @@ body[data-theme="dark"] .tf-wrap {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  body { padding: 0; }
-  .app { display: flex; flex-direction: column; height: 100dvh; max-height: none; min-height: 0; border: 0; border-radius: 0; }
+  body { padding: 0; align-items: flex-start; }
+  .app { display: flex; flex-direction: column; height: auto; min-height: 100dvh; max-height: none; overflow: visible; border: 0; border-radius: 0; }
+  .content { overflow: visible; }
+  .page { height: auto; min-height: calc(100dvh - 108px); overflow: visible; }
+  #page-chat.active { height: calc(100dvh - 108px); min-height: 420px; overflow: hidden; }
   .sidebar { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
   .brand { padding: 0; }
   .brand-name { font-size: 11px; }
