@@ -401,8 +401,8 @@ body[data-theme="dark"] .tf-wrap {
 .tf-meta { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 30px 0; font-size: 10px; font-weight: 600; letter-spacing: .12em; color: var(--faint); }
 .tf-meta button { border: 0; background: transparent; color: var(--muted); font: 500 11px/1 var(--body); cursor: pointer; padding: 4px 0; }
 .tf-meta button:disabled { opacity: .35; cursor: default; }
-.tf-stage { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 30px; }
-.tf-card { width: 100%; max-width: 720px; margin: auto; animation: tfIn .32s cubic-bezier(.2,.7,.2,1) both; }
+.tf-stage { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: block; padding: 36px 30px 44px; }
+.tf-card { width: 100%; max-width: 720px; margin: 0 auto; animation: tfIn .32s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes tfIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .tf-q { margin: 0; font: 700 clamp(26px, 4vw, 40px)/1.18 var(--display); letter-spacing: -.035em; }
@@ -485,7 +485,7 @@ body[data-theme="dark"] .tf-wrap {
   .card-grid, .card-grid.three, .card-grid.two { grid-template-columns: 1fr; }
   .cta-box { flex-direction: column; align-items: flex-start; }
   .tf-meta { padding: 14px 16px 0; }
-  .tf-stage { padding: 24px 16px; }
+  .tf-stage { padding: 24px 16px 36px; }
   .tf-answer { padding: 18px 16px; }
   .foot span:last-child { display: none; }
 }
