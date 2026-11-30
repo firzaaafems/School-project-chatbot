@@ -228,8 +228,8 @@ body[data-theme="dark"] .ambient i:nth-child(3) { animation: aurora-c 28s ease-i
 }
 .icon-btn:hover { background: var(--bg); color: var(--ink); }
 
-.content { flex: 1; min-height: 0; overflow: hidden; }
-.page { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 26px 30px; }
+.content { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.page { display: none; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 26px 30px; }
 .page.active { display: block; }
 #page-chat.active { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 
@@ -389,7 +389,7 @@ body[data-theme="dark"] .card:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
 .quiz-actions .btn-ghost { background: var(--bg); }
 
 /* ---------- Konsultasi ala Typeform ---------- */
-.tf-wrap { display: flex; flex-direction: column; height: 100%; background: var(--surface); }
+.tf-wrap { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; background: var(--surface); }
 body[data-theme="dark"] .tf-wrap {
   background:
     radial-gradient(circle at 14% 16%, rgba(154, 167, 187, .06), transparent 42%),
@@ -466,8 +466,8 @@ body[data-theme="dark"] .tf-wrap {
 @media (max-width: 860px) {
   body { padding: 0; align-items: flex-start; }
   .app { display: flex; flex-direction: column; height: auto; min-height: 100dvh; max-height: none; overflow: visible; border: 0; border-radius: 0; }
-  .content { overflow: visible; }
-  .page { height: auto; min-height: calc(100dvh - 108px); overflow: visible; }
+  .content { display: block; overflow: visible; }
+  .page { flex: none; height: auto; min-height: calc(100dvh - 108px); overflow: visible; }
   #page-chat.active { height: calc(100dvh - 108px); min-height: 420px; overflow: hidden; }
   .sidebar { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
   .brand { padding: 0; }
